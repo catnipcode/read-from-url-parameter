@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>URL Parameter Test</title>
+    </head>
+    <body>
+        <button onclick="getUrlParameters()">Get URL Parameter</button>
+        <input type="text" style="display: none" id="hiddeninput" />
+        <button onclick="unhideInput()">Show hidden text box</button>
+
+        <script>
+            function getUrlParameters() {
+                const params = new URLSearchParams(window.location.search);
+                alert(params.entries().toArray());
+            }
+
+            function onLoad() {
+                const params = new URLSearchParams(window.location.search);
+                const refText = params.get("ref");
+                document.getElementById("hiddeninput").value = refText;
+            }
+            function unhideInput() {
+                document.getElementById("hiddeninput").style = "";
+            }
+            onLoad();
+        </script>
+    </body>
+</html>
